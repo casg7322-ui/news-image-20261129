@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World in One Day — Sunday 29 November 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 1024px; }
+  body {
+    font-family: "Lora", "Noto Serif", serif;
+    background: #f6f1e3;
+    color: #1b1611;
+    padding: 10px 12px 8px 12px;
+  }
+  .sans { font-family: "Instrument Sans", "Noto Sans", sans-serif; }
+  .serif { font-family: "Lora", "Noto Serif", serif; }
+  .display { font-family: "Gloock", "Lora", serif; }
+
+  /* ---------- masthead ---------- */
+  .masthead { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #1b1611; padding-bottom: 2px; }
+  .masthead h1 { font-family: "Gloock", serif; font-weight: 400; font-size: 42px; line-height: 1; letter-spacing: 0.5px; }
+  .masthead .edition { text-align: right; font-family: "Instrument Sans", sans-serif; font-size: 9px; line-height: 1.5; letter-spacing: 1.5px; color: #a81e22; font-weight: 700; }
+  .masthead .edition span { color: #1b1611; font-weight: 400; letter-spacing: 0.5px; }
+
+  /* ---------- dateline ---------- */
+  .dateline { display: flex; justify-content: space-between; background: #16233f; color: #f6f1e3; padding: 4px 10px; font-family: "Instrument Sans", sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: 1px; margin-top: 5px; }
+  .dateline .right { font-weight: 400; letter-spacing: 0.4px; font-size: 11.5px; }
+
+  /* ---------- markets ---------- */
+  .markets { display: flex; justify-content: space-between; background: #a81e22; color: #fff; padding: 3px 10px; font-family: "Instrument Sans", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.3px; margin-top: 3px; }
+  .markets .note { font-weight: 400; opacity: 0.9; }
+
+  /* ---------- timeline ---------- */
+  .timeline { display: flex; justify-content: space-between; border-bottom: 1px solid #1b1611; padding: 3px 2px; font-family: "Instrument Sans", sans-serif; font-size: 9.5px; letter-spacing: 0.2px; }
+  .timeline b { color: #a81e22; }
+
+  /* ---------- heroes ---------- */
+  .heroes { display: flex; gap: 8px; margin-top: 6px; }
+  .hero { flex: 1; border: 1.5px solid #1b1611; background: #fffdf6; display: flex; flex-direction: column; }
+  .hero .art { height: 56px; border-bottom: 1.5px solid #1b1611; position: relative; overflow: hidden; }
+  .hero .body { padding: 5px 9px 6px 9px; }
+  .kicker { font-family: "Instrument Sans", sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: 1.2px; color: #a81e22; text-transform: uppercase; }
+  .chip { display: inline-block; font-family: "Instrument Sans", sans-serif; font-size: 8px; font-weight: 700; letter-spacing: 0.8px; border: 1px solid #1b1611; padding: 1px 4px; margin-left: 5px; vertical-align: 1px; }
+  .chip.confirmed { background: #16233f; color: #fff; border-color: #16233f; }
+  .hero h2 { font-family: "Gloock", serif; font-weight: 400; font-size: 25px; line-height: 1.05; margin: 3px 0 4px 0; }
+  .hero p { font-size: 10.5px; line-height: 1.32; }
+
+  /* ---------- mid grid ---------- */
+  .midgrid { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; }
+  .midrow { display: flex; gap: 8px; }
+  .mid { flex: 1; border: 1px solid #1b1611; background: #fffdf6; }
+  .mid .band { height: 20px; border-bottom: 1px solid #1b1611; display: flex; align-items: center; justify-content: center; }
+  .mid .txt { padding: 5px 7px 6px 7px; }
+  .mid h3 { font-family: "Gloock", serif; font-weight: 400; font-size: 13px; line-height: 1.12; margin: 2px 0 3px 0; }
+  .mid p { font-size: 9.5px; line-height: 1.35; }
+
+  /* ---------- map + briefs ---------- */
+  .lower { display: flex; gap: 8px; margin-top: 6px; }
+  .mapbox { width: 296px; flex: none; border: 1.5px solid #1b1611; background: #fffdf6; padding: 5px 8px; }
+  .mapbox h4 { font-family: "Instrument Sans", sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; border-bottom: 1px solid #1b1611; padding-bottom: 3px; }
+  .mapbox svg { display: block; margin-top: 2px; }
+  .maplegend { display: flex; gap: 12px; font-family: "Instrument Sans", sans-serif; font-size: 8.6px; line-height: 1.35; margin-top: 0; }
+  .maplegend b { color: #a81e22; }
+  .briefs { flex: 1; border: 1.5px solid #1b1611; background: #fffdf6; padding: 5px 8px; }
+  .briefs h4 { font-family: "Instrument Sans", sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; border-bottom: 1px solid #1b1611; padding-bottom: 3px; }
+  .briefcols { display: flex; gap: 10px; margin-top: 3px; }
+  .briefcol { flex: 1; font-family: "Instrument Sans", sans-serif; font-size: 8.5px; line-height: 1.5; }
+  .briefcol div { white-space: nowrap; overflow: hidden; }
+  .briefcol b { color: #a81e22; }
+
+  /* ---------- date check ---------- */
+  .datecheck { margin-top: 7px; background: #16233f; color: #f6f1e3; padding: 6px 10px 7px 10px; }
+  .datecheck h4 { font-family: "Instrument Sans", sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; color: #f2c94c; }
+  .datecheck p { font-family: "Instrument Sans", sans-serif; font-size: 8.8px; line-height: 1.5; margin-top: 2px; }
+  .datecheck b { color: #f2c94c; }
+
+  /* ---------- footer ---------- */
+  .footer { display: flex; justify-content: space-between; margin-top: 4px; font-family: "Instrument Sans", sans-serif; font-size: 8.5px; color: #5a5348; border-top: 1px solid #1b1611; padding-top: 3px; }
+</style>
+</head>
+<body>
+
+  <div class="masthead">
+    <h1>THE WORLD IN ONE DAY</h1>
+    <div class="edition">SUNDAY EDITION<br><span>29 November 2026 · No. 333</span></div>
+  </div>
+
+  <div class="dateline">
+    <div>SUNDAY 29 NOVEMBER 2026</div>
+    <div class="right">46 STORIES · 8 REGIONS · EVERY STORY DATED</div>
+  </div>
+
+  <div class="markets">
+    <span>NASDAQ +2.3%</span><span>S&amp;P 500 +1.6%</span><span>DOW +1.2%</span>
+    <span>GOLD $3,669 +2.9%</span><span>BTC ~$59,900</span><span>WTI $83.08</span>
+    <span class="note">FRIDAY CLOSES, 27 NOV</span>
+  </div>
+
+  <div class="timeline">
+    <span><b>05:30</b> KUNAR BLAST</span>
+    <span><b>13:30</b> MACY'S STEPS OFF</span>
+    <span><b>16:14</b> TAIWAN COUNT DONE</span>
+    <span><b>17:30</b> LA QUAKE M5.0</span>
+    <span><b>08:00*</b> SPAIN POLLS OPEN</span>
+    <span><b>14:00*</b> DAVIS CUP FINAL</span>
+    <span>*SUNDAY, ALL TIMES UTC</span>
+  </div>
+
+  <div class="heroes">
+    <div class="hero">
+      <div class="art" style="background:#dce8f2;">
+        <svg width="100%" height="50" viewBox="0 0 480 50" preserveAspectRatio="none">
+          <rect x="0" y="14" width="480" height="8" fill="#c60b1e"/>
+          <rect x="0" y="22" width="480" height="8" fill="#ffc400"/>
+          <rect x="0" y="30" width="480" height="8" fill="#c60b1e"/>
+          <g>
+            <rect x="196" y="6" width="88" height="38" fill="#16233f"/>
+            <rect x="206" y="14" width="68" height="22" fill="#f6f1e3"/>
+            <path d="M222 25 L232 31 L250 18" fill="none" stroke="#a81e22" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="kicker">Europe — Spain votes <span class="chip confirmed">CONFIRMED</span></div>
+        <h2>SPAIN VOTES IN A SNAP ELECTION</h2>
+        <p>38.6 million voters choose 350 MPs today as Pedro Sánchez seeks a fresh mandate after eight years. Polls put the PP ahead, needing far-right Vox for a 176-seat majority; housing tops the agenda. Polls close 20:00 local.</p>
+      </div>
+    </div>
+    <div class="hero">
+      <div class="art" style="background:#dce8f2;">
+        <svg width="100%" height="50" viewBox="0 0 480 50" preserveAspectRatio="none">
+          <rect x="0" y="4" width="480" height="10" fill="#fe0000"/>
+          <rect x="0" y="14" width="480" height="10" fill="#f6f1e3"/>
+          <rect x="0" y="24" width="480" height="10" fill="#fe0000"/>
+          <rect x="0" y="34" width="480" height="10" fill="#000095"/>
+          <circle cx="330" cy="27" r="9" fill="#fe0000"/>
+          <circle cx="330" cy="27" r="4.5" fill="#fff"/>
+          <g>
+            <rect x="80" y="8" width="88" height="34" fill="#16233f"/>
+            <rect x="90" y="16" width="68" height="18" fill="#f6f1e3"/>
+            <path d="M102 25 L112 30 L128 19" fill="none" stroke="#a81e22" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="kicker">East Asia — Taiwan <span class="chip confirmed">CONFIRMED</span></div>
+        <h2>TAIWAN VOTES NUCLEAR BACK</h2>
+        <p>The opposition KMT won 11 of 22 mayor and county posts in Saturday's local elections; the DPP took 10. Voters also passed the nuclear referendum — 7.43m yes to 4.56m no, 62% in favour. Counting finished overnight.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="midgrid">
+    <div class="midrow">
+      <div class="mid">
+        <div class="band" style="background:#e8dcc8;">
+          <svg width="120" height="16" viewBox="0 0 120 16"><circle cx="60" cy="8" r="3" fill="#a81e22"/><path d="M60 1 L60 4 M60 12 L60 15 M53 8 L56 8 M64 8 L67 8 M55 3 L57 5 M65 3 L63 5 M55 13 L57 11 M65 13 L63 11" stroke="#a81e22" stroke-width="1.5"/></svg>
+        </div>
+        <div class="txt">
+          <div class="kicker">South Asia — Kunar <span class="chip confirmed">CONFIRMED</span></div>
+          <h3>SCHOOL BLAST IN KUNAR KILLS 10</h3>
+          <p>A blast at a school near Asadabad, from a neighbouring mining-explosives depot, kills 10 and wounds 110, mostly children. Officials blame negligence at the depot.</p>
+        </div>
+      </div>
+      <div class="mid">
+        <div class="band" style="background:#dfe6ee;">
+          <svg width="120" height="18" viewBox="0 0 120 18"><path d="M8 14 L28 4 L48 14 L68 4 L88 14 L108 4" fill="none" stroke="#16233f" stroke-width="2"/><circle cx="112" cy="9" r="4" fill="#a81e22"/></svg>
+        </div>
+        <div class="txt">
+          <div class="kicker">Europe — Ukraine war <span class="chip confirmed">CONFIRMED</span></div>
+          <h3>10 KILLED AS DRONE WAR ESCALATES</h3>
+          <p>Seven die in Nizhyn, one woman in Kyiv. Russia claims 1,246 Ukrainian drones downed overnight, a near-record; 123 near Moscow. Kyiv power and water at risk.</p>
+        </div>
+      </div>
+      <div class="mid">
+        <div class="band" style="background:#e3d9c2;">
+          <svg width="120" height="18" viewBox="0 0 120 18"><rect x="52" y="2" width="16" height="16" fill="#a81e22"/><rect x="44" y="7" width="32" height="6" fill="#a81e22"/></svg>
+        </div>
+        <div class="txt">
+          <div class="kicker">Middle East — Gaza &amp; Yemen <span class="chip">REPORTED</span></div>
+          <h3>FUNERALS FOR TWO MSF WATCHMEN</h3>
+          <p>MSF buries two watchmen killed late Friday near its Gaza City clinic; its toll is now 17. The IDF calls the men Hamas militants, without evidence. A Houthi missile aimed at Riyadh was intercepted.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="midrow">
+      <div class="mid">
+        <div class="band" style="background:#d8e4ea;">
+          <svg width="120" height="16" viewBox="0 0 120 16"><path d="M20 5 L100 5 L92 12 L28 12 Z" fill="#16233f"/><rect x="55" y="1" width="4" height="5" fill="#16233f"/></svg>
+        </div>
+        <div class="txt">
+          <div class="kicker">Middle East — Hormuz <span class="chip">CLAIM</span></div>
+          <h3>TWO MORE TANKERS HIT MINES</h3>
+          <p>The IRGC Navy says two tankers exploded and caught fire after hitting mines near Khasab port and east of the strait. It claims they used an "unauthorised route". No independent confirmation.</p>
+        </div>
+      </div>
+      <div class="mid">
+        <div class="band" style="background:#ead9d2;">
+          <svg width="120" height="18" viewBox="0 0 120 18"><circle cx="48" cy="9" r="7" fill="none" stroke="#a81e22" stroke-width="2.5"/><circle cx="70" cy="9" r="7" fill="none" stroke="#a81e22" stroke-width="2.5"/></svg>
+        </div>
+        <div class="txt">
+          <div class="kicker">SE Asia — Myanmar <span class="chip">REPORTED</span></div>
+          <h3>WEDDING STRIKE KILLS 21</h3>
+          <p>An airstrike hits a wedding venue in Moe Bye, killing 21 including five children; a market in Mrauk-U kills nine. The toll is now 60+ in three days — a week after the ICJ genocide ruling.</p>
+        </div>
+      </div>
+      <div class="mid">
+        <div class="band" style="background:#dce8f2;">
+          <svg width="120" height="18" viewBox="0 0 120 18"><ellipse cx="60" cy="7" rx="16" ry="6" fill="#a81e22"/><line x1="60" y1="13" x2="60" y2="17" stroke="#1b1611" stroke-width="1.5"/><circle cx="30" cy="12" r="3" fill="#16233f"/><circle cx="92" cy="12" r="3" fill="#16233f"/></svg>
+        </div>
+        <div class="txt">
+          <div class="kicker">N. America — New York <span class="chip confirmed">CONFIRMED</span></div>
+          <h3>PARADE DO-OVER; 100TH MACY'S MARCHES</h3>
+          <p>The postponed 100th Macy's Thanksgiving parade marched on Saturday, 2.5 miles through Manhattan, with 1,000 clowns and LL Cool J and Gloria Gaynor added. The first postponement in 100 years.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="midrow">
+      <div class="mid">
+        <div class="band" style="background:#e8ddc9;">
+          <svg width="120" height="18" viewBox="0 0 120 18"><path d="M6 9 L18 4 L30 12 L42 5 L54 11 L66 4 L78 12 L90 6 L102 11 L114 5" fill="none" stroke="#a81e22" stroke-width="2"/></svg>
+        </div>
+        <div class="txt">
+          <div class="kicker">N. America — California <span class="chip confirmed">CONFIRMED</span></div>
+          <h3>LA QUAKE M5.0, NO MAJOR DAMAGE</h3>
+          <p>A magnitude 5.0 quake struck off Manhattan Beach at 09:30 PT — the strongest shaking in Los Angeles in 12 years. About 40 aftershocks followed, the biggest M4.5; a Delta jet pulled up at LAX.</p>
+        </div>
+      </div>
+      <div class="mid">
+        <div class="band" style="background:#dce8d2;">
+          <svg width="120" height="18" viewBox="0 0 120 18"><rect x="18" y="8" width="10" height="8" fill="#1b7a3a"/><rect x="36" y="5" width="10" height="11" fill="#1b7a3a"/><rect x="54" y="9" width="10" height="7" fill="#1b7a3a"/><rect x="72" y="3" width="10" height="13" fill="#1b7a3a"/><rect x="90" y="6" width="10" height="10" fill="#1b7a3a"/></svg>
+        </div>
+        <div class="txt">
+          <div class="kicker">Economy — Markets <span class="chip confirmed">CONFIRMED</span></div>
+          <h3>WALL ST REBOUNDS ON BLACK FRIDAY</h3>
+          <p>Nasdaq +2.31% to 24,130, S&amp;P 500 +1.60% to 7,297, Dow +1.18% to 50,775 — the best Thanksgiving week since 2008. Gold $3,669, up 2.9%; silver up 7.8%.</p>
+        </div>
+      </div>
+      <div class="mid">
+        <div class="band" style="background:#e3dcc9;">
+          <svg width="120" height="18" viewBox="0 0 120 18"><circle cx="60" cy="9" r="7" fill="#c8a24a" stroke="#1b1611" stroke-width="1"/><path d="M54 5 Q60 9 54 13 M66 5 Q60 9 66 13" fill="none" stroke="#1b1611" stroke-width="1"/></svg>
+        </div>
+        <div class="txt">
+          <div class="kicker">Sport — Davis Cup <span class="chip confirmed">CONFIRMED</span></div>
+          <h3>SPAIN REACH THE DAVIS CUP FINAL</h3>
+          <p>Spain beat Great Britain 2–0 in the semi-final — Alcaraz beat Fery 6–2, 6–1 in 72 minutes. Spain face Italy in today's final in Bologna at 15:00 local. Italy beat Czechia 2–1.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="midrow">
+      <div class="mid">
+        <div class="band" style="background:#dde8d8;">
+          <svg width="120" height="18" viewBox="0 0 120 18"><rect x="30" y="3" width="8" height="13" fill="#1b1611" transform="rotate(20 34 10)"/><circle cx="88" cy="9" r="6" fill="#a81e22"/></svg>
+        </div>
+        <div class="txt">
+          <div class="kicker">Oceania — Cricket <span class="chip confirmed">CONFIRMED</span></div>
+          <h3>NZ ON TOP IN CHRISTCHURCH TEST</h3>
+          <p>New Zealand made 356 (Blundell 89, Latham 59; Akash Deep 5/99), then reduced India to 116/6 at stumps, still 240 behind. India's World Test Championship hopes hang by a thread.</p>
+        </div>
+      </div>
+      <div class="mid">
+        <div class="band" style="background:#e2d9e8;">
+          <svg width="120" height="18" viewBox="0 0 120 18"><path d="M40 12 L60 4 L80 12" fill="none" stroke="#16233f" stroke-width="2"/><circle cx="40" cy="13" r="3" fill="#16233f"/><circle cx="80" cy="13" r="3" fill="#16233f"/></svg>
+        </div>
+        <div class="txt">
+          <div class="kicker">Middle East — Israel <span class="chip">REPORTED</span></div>
+          <h3>NETANYAHU OFFERS UNITY DEAL</h3>
+          <p>Netanyahu proposes a unity government with rival Gadi Eisenkot serving first as prime minister in a rotation. Eisenkot's mandate to form a government runs until 6 December.</p>
+        </div>
+      </div>
+      <div class="mid">
+        <div class="band" style="background:#d8dee8;">
+          <svg width="120" height="18" viewBox="0 0 120 18"><path d="M52 14 L52 6 L60 2 L68 6 L68 14 Z" fill="#16233f"/><rect x="44" y="14" width="32" height="2" fill="#16233f"/></svg>
+        </div>
+        <div class="txt">
+          <div class="kicker">Economy — Energy <span class="chip confirmed">CONFIRMED</span></div>
+          <h3>OPEC+ MEETS TODAY IN VIENNA</h3>
+          <p>OPEC+ ministers meet today, with Gulf shipping risk in focus. WTI crude closed Friday at $83.08 a barrel; Brent near $92. Bitcoin trades near $59,900, down about 20% in November.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lower">
+    <div class="mapbox">
+      <h4>WHERE IT HAPPENED</h4>
+      <svg width="280" height="98" viewBox="0 0 280 118">
+        <g fill="#c9c0a8" stroke="#f6f1e3" stroke-width="0.7">
+          <path d="M18 22 L52 14 L66 26 L58 44 L40 52 L22 44 Z"/>
+          <path d="M44 62 L60 58 L64 74 L52 92 L42 78 Z"/>
+          <path d="M118 30 L138 22 L150 34 L142 48 L124 46 Z"/>
+          <path d="M132 52 L152 48 L162 66 L150 88 L136 76 Z"/>
+          <path d="M158 26 L196 14 L232 22 L244 38 L226 52 L196 56 L168 48 Z"/>
+          <path d="M238 92 L262 88 L268 100 L248 106 Z"/>
+        </g>
+        <g font-family="Instrument Sans" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle">
+          <circle cx="137" cy="36" r="7" fill="#a81e22"/><text x="137" y="39">1</text>
+          <circle cx="232" cy="47" r="7" fill="#a81e22"/><text x="232" y="50">2</text>
+          <circle cx="194" cy="34" r="7" fill="#a81e22"/><text x="194" y="37">3</text>
+          <circle cx="158" cy="26" r="7" fill="#a81e22"/><text x="158" y="29">4</text>
+          <circle cx="166" cy="44" r="7" fill="#a81e22"/><text x="166" y="47">5</text>
+          <circle cx="182" cy="52" r="7" fill="#a81e22"/><text x="182" y="55">6</text>
+          <circle cx="216" cy="56" r="7" fill="#a81e22"/><text x="216" y="59">7</text>
+          <circle cx="82" cy="36" r="7" fill="#a81e22"/><text x="82" y="39">8</text>
+          <circle cx="48" cy="41" r="7" fill="#a81e22"/><text x="48" y="44">9</text>
+          <circle cx="272" cy="98" r="7" fill="#a81e22"/><text x="272" y="101">10</text>
+        </g>
+      </svg>
+      <div class="maplegend">
+        <div><b>1</b> MADRID<br><b>2</b> TAIPEI<br><b>3</b> KUNAR<br><b>4</b> KYIV<br><b>5</b> GAZA CITY</div>
+        <div><b>6</b> KHASAB<br><b>7</b> MOE BYE<br><b>8</b> NEW YORK<br><b>9</b> LOS ANGELES<br><b>10</b> CHRISTCHURCH</div>
+      </div>
+    </div>
+    <div class="briefs">
+      <h4>ALSO TODAY — IN BRIEF</h4>
+      <div class="briefcols">
+        <div class="briefcol">
+          <div><b>1</b> Cargo ship seized off Yemen (UKMTO)</div>
+          <div><b>2</b> Sanaa strikes wound 15 (Houthis)</div>
+          <div><b>3</b> Saudi raids on Sanaa, Hodeida (Fri)</div>
+          <div><b>4</b> China +3.7%, Nikkei +2.1% (Fri)</div>
+          <div><b>5</b> US Q3 GDP revised up to 4.3%</div>
+          <div><b>6</b> SanDisk +16%, Micron +7.6% (Fri)</div>
+          <div><b>7</b> Alcaraz beat Fery 6–2, 6–1 (72 min)</div>
+          <div><b>8</b> Italy 2–1 Czechia, Davis Cup semi</div>
+          <div><b>9</b> Bitcoin ~$59,900; −20% in Nov</div>
+          <div><b>10</b> Gold $3,669 +2.9%; silver +7.8%</div>
+          <div><b>11</b> Yunlin decided by 173 votes (CEC)</div>
+        </div>
+        <div class="briefcol">
+          <div><b>12</b> DPP flips six seats, incl. Taichung</div>
+          <div><b>13</b> Councils: KMT 341, DPP 309 (CEC)</div>
+          <div><b>14</b> Taiwan turnout 62.79%, a record</div>
+          <div><b>15</b> Spain: 38.6m voters; polls 9–8</div>
+          <div><b>16</b> PP+Vox projected ~190 seats</div>
+          <div><b>17</b> Housing tops Spain's agenda</div>
+          <div><b>18</b> CIS pollster outlier: PSOE ahead</div>
+          <div><b>19</b> 123 drones downed near Moscow</div>
+          <div><b>20</b> 700+ drones at Zaporizhzhia (CLAIM)</div>
+          <div><b>21</b> Leningrad port fire; 9 hurt, Bryansk</div>
+          <div><b>22</b> Myanmar toll 60+ in three days</div>
+        </div>
+        <div class="briefcol">
+          <div><b>23</b> One more killed in Gaza City (Shifa)</div>
+          <div><b>24</b> MSF Gaza death toll now 17</div>
+          <div><b>25</b> IDF: the two men were Hamas</div>
+          <div><b>26</b> Referendum: 62% yes (CEC)</div>
+          <div><b>27</b> Macy's: 1,000 clowns; LL Cool J in</div>
+          <div><b>28</b> Macy's: first postponement in 100 yrs</div>
+          <div><b>29</b> LA: ~40 aftershocks; biggest M4.5</div>
+          <div><b>30</b> LA: Delta jet pulls up at LAX</div>
+          <div><b>31</b> S&amp;P best Thanksgiving week since '08</div>
+          <div><b>32</b> CENTCOM disputes IRGC account</div>
+          <div>&nbsp;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="datecheck">
+    <h4>DATE CHECK — NOT 29 NOVEMBER NEWS, EXCLUDED FROM THE COUNT</h4>
+    <p><b>Kuwait:</b> two Italian technicians killed Thu 26 Nov · <b>Merkury:</b> Russian corvette sunk 22 Nov · <b>Cloud One:</b> Air Force breach reported Fri 27 Nov · <b>UK migration:</b> 77,000 published Thu 26 Nov · <b>Nvidia:</b> +31% Mon 23 Nov · <b>Trilateral:</b> Trump–Xi–Putin met Thu 19 Nov, Shenzhen · <b>Pacific Archer:</b> US disabled the ship Thu 26 Nov</p>
+  </div>
+
+  <div class="footer">
+    <span>Sources: AP · Reuters · AFP · CEC Taiwan · ONS · USGS · ATP. CONFIRMED = two or more wire reports; REPORTED = one source; CLAIM = a party's claim, unverified.</span>
+    <span>THE WORLD IN ONE DAY</span>
+  </div>
+
+</body>
+</html>
